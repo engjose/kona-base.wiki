@@ -1,7 +1,13 @@
-### kona-base-mybatis
-主要对mybatis的一些封装, 目前拥有功能1.mybatis-generatror注释添加插件 2.mybatis-generator生成po采用lombok
+### 基础功能
+主要对mybatis做了一些封装, 目前拥有功能:
+* mybatis-generatror 生成po模型添加表注释插件
+* mybatis-generator生成po采用lombok, 省去传统的get, set方法编写
 
-#### 引入mybatis-generator-plugin 插件, 为我们生成dal层
+### 如何引入自己项目
+1. 因为我们所有项目都依赖顶层父项目, 所以这里需要将顶层父项目(kona-dependencies)打到自己本地仓库, 或者上传私服
+2. 将我们的kona-base项目clone到本地, mvn clean install, 发布到自己本地仓库, 或者在<distributionManagement>中配置好自己服务后上传到私服
+3.自己业务系统引入
+
 说明: 
 - 在插件中dependencies引入了两个jar包, 一个是mysql驱动包, 用来连接数据库
 - 引入kona-base-mybatis(需要push到自己私服或者本地仓库), 作用是使用我们自己封装的插件
