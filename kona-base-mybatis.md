@@ -4,13 +4,10 @@
 * mybatis-generator生成po采用lombok, 省去传统的get, set方法编写
 
 ### 如何引入自己项目
-1. 因为我们所有项目都依赖顶层父项目, 所以这里需要将顶层父项目(kona-dependencies)打到自己本地仓库, 或者上传私服
-2. 将我们的kona-base项目clone到本地, mvn clean install, 发布到自己本地仓库, 或者在<distributionManagement>中配置好自己服务后上传到私服
-3.自己业务系统引入
+* 自己业务系统引入官方的generator插件mybatis-generator-maven-plugin, 我这里用的是1.3.6版本.
+* 在插件中dependencies引入了两个jar包, 一个是mysql驱动包, 用来连接数据库
+* 引入kona-base-mybatis(需要push到自己私服或者本地仓库), 作用是使用我们自己封装的插件
 
-说明: 
-- 在插件中dependencies引入了两个jar包, 一个是mysql驱动包, 用来连接数据库
-- 引入kona-base-mybatis(需要push到自己私服或者本地仓库), 作用是使用我们自己封装的插件
 ```xml
     <build>
         <plugins>
@@ -43,11 +40,7 @@
     </build>
 ```
 
-#### 在resources目录下创建generatorConfig.xml(位置已经在上述插件中配置)
-说明:
-- commentGenerator中配置了我们自己封装的generator添加注释的插件
-- plugin 配置了两个插件1-SerializablePlugin 序列化插件, 2-LombokPlugin 配置了我们自己封装的lombok插件
-
+* 在resources目录下创建generatorConfig.xml(位置需要和上述插件文件位置标签<configurationFile>配置一样), 具体见下面配置
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE generatorConfiguration PUBLIC
@@ -68,9 +61,11 @@
 
         <!-- plugin -->
         <plugin type="org.mybatis.generator.plugins.SerializablePlugin" />
+
+        <!-- 用Lombok替代get, set插件 -->
         <plugin type="com.kona.base.mybatis.generator.LombokPlugin" />
 
-        <!-- 自定义注释生成器 -->
+        <!-- 自定义注释生成器, 添加注释插件 -->
         <commentGenerator type="com.kona.base.mybatis.generator.CommentGeneratorWrapper">
             <property name="author" value="Yuan.Pan"/>
             <property name="dateFormat" value="yyyy-MM-dd"/>
@@ -118,6 +113,10 @@
 
 </generatorConfiguration>
 ```
+
+说明:
+- commentGenerator中配置了我们自己封装的generator添加注释的插件
+- plugin 配置了两个插件1-SerializablePlugin 序列化插件, 2-LombokPlugin 配置了我们自己封装的lombok插件
 
 #### 生成po类 && xml && dao
 此时我们配置好generator的xml文件之后运行maven的generator插件,以IDEA为例,双击相关插件即可, 此时就会在target下相关目录生成文件, 此时已经发现注释和lombok已经添加使用, xml && dao也已经生成
